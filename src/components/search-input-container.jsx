@@ -1,17 +1,15 @@
-import { use } from 'react';
-import { AppContext } from '../context';
+import { useDispatch, useSelector } from 'react-redux';
 import styles from '../App.module.css';
 
 export const SearchInputContainer = () => {
-	const { store, dispatch } = use(AppContext);
+	const { todos } = useSelector((state) => state.todosState);
+	const { searchValue } = useSelector((state) => state.todoControllerState);
 
-	const { todos, searchValue } = store;
+	const dispatch = useDispatch();
 
 	const searchInputHandler = (value) => {
-		// setSearchValue(value);
 		dispatch({ type: 'SET_SEARCH_VALUE', payload: value });
 		if (value && value.length > 2) {
-			// setFindedTodos(todos.filter((todo) => todo.title.includes(value)));
 			dispatch({ type: 'FIND_TODOS', payload: value });
 		} else dispatch({ type: 'SET_FINDED_TODOS', payload: [] });
 	};
